@@ -1,8 +1,6 @@
-***
 # Hospital Management System (HMS)
 A role‑based web application for managing hospital operations.  
 The system provides separate dashboards and workflows for **Admin**, **Doctor**, and **Patient** users, replacing manual registers with a unified digital platform.
-***
 
 ## Tech Stack
 
@@ -26,9 +24,13 @@ cd HMS-Hospital
 
 ```bash
 python -m venv venv
-# Windows
+```
+Windows
+```bash
 venv\Scripts\activate
-# macOS/Linux
+```
+macOS/Linux
+```bash
 source venv/bin/activate
 ```
 
