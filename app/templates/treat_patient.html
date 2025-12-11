@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <div class="card mb-4 border-primary">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">Patient Details</h4>
+        </div>
+        <div class="card-body">
+          <p><strong>Name:</strong> {{ appt.patient.name }}</p>
+          <p><strong>Email:</strong> {{ appt.patient.email }}</p>
+          <p><strong>Appointment Date:</strong> {{ appt.date }} at {{ appt.time }}</p>
+        </div>
+      </div>
+
+      <div class="card shadow">
+        <div class="card-header">
+          <h4 class="mb-0">Consultation Notes</h4>
+        </div>
+        <div class="card-body">
+          <form method="POST" action="">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+              {{ form.diagnosis.label(class="form-label") }}
+              {{ form.diagnosis(class="form-control", rows=3) }}
+              {% if form.diagnosis.errors %}
+                  <div class="text-danger">
+                      {% for error in form.diagnosis.errors %}
+                          <span>{{ error }}</span>
+                      {% endfor %}
+                  </div>
+              {% endif %}
+            </div>
+
+            <div class="mb-3">
+              {{ form.prescription.label(class="form-label") }}
+              {{ form.prescription(class="form-control", rows=4) }}
+            </div>
+
+            <div class="mb-3">
+              {{ form.notes.label(class="form-label") }}
+              {{ form.notes(class="form-control", rows=2) }}
+              <div class="form-text">Internal notes (optional).</div>
+            </div>
+
+            <div class="d-grid gap-2">
+              {{ form.submit(class="btn btn-success btn-lg") }}
+              <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-secondary">Back</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

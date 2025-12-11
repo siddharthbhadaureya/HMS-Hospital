@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="jumbotron text-center bg-light p-5 rounded">
+    <h1 class="display-4">Welcome to Hospital Management System</h1>
+    <p class="lead">Efficient healthcare management for patients, doctors, and administrators.</p>
+    <hr class="my-4">
+
+    {% if current_user.is_authenticated %}
+        <p>Welcome back, {{ current_user.name }}!</p>
+        {% if current_user.role == 'admin' %}
+            <a class="btn btn-primary btn-lg" href="{{ url_for('admin_dashboard') }}">Go to Admin Dashboard</a>
+        {% elif current_user.role == 'doctor' %}
+            <a class="btn btn-primary btn-lg" href="{{ url_for('doctor_dashboard') }}">Go to Doctor Dashboard</a>
+        {% else %}
+            <a class="btn btn-primary btn-lg" href="{{ url_for('patient_dashboard') }}">Go to Patient Dashboard</a>
+        {% endif %}
+    {% else %}
+        <p>Please log in or register to continue.</p>
+        <a class="btn btn-primary btn-lg" href="{{ url_for('login') }}">Login</a>
+        <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('register') }}">Register as Patient</a>
+    {% endif %}
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">For Patients</h5>
+                <p class="card-text">Book appointments, view medical history, and manage your healthcare.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">For Doctors</h5>
+                <p class="card-text">Manage appointments, update patient records, and provide treatment.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">For Administrators</h5>
+                <p class="card-text">Manage hospital staff, oversee operations, and maintain records.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

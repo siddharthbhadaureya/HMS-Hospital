@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow border-0">
+      <div class="card-header bg-primary text-white text-center py-4">
+        <div class="display-1 mb-2">👨‍⚕️</div> <h2 class="mb-0">Dr. {{ user.name }}</h2>
+        <p class="lead mb-0">{{ user.department.name }}</p>
+      </div>
+      <div class="card-body p-4">
+        <div class="row mb-3">
+          <div class="col-md-4 fw-bold text-end">Qualifications:</div>
+          <div class="col-md-8">{{ user.qualification or 'Not specified' }}</div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-md-4 fw-bold text-end">Experience:</div>
+          <div class="col-md-8">{{ user.experience or 'Not specified' }}</div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-md-4 fw-bold text-end">About:</div>
+          <div class="col-md-8 text-muted">
+            {{ user.description or 'No description available.' }}
+          </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col text-center">
+                <!-- ADD THIS BUTTON -->
+                <a href="{{ url_for('edit_doctor_profile') }}" class="btn btn-warning btn-lg me-2">
+                    Edit My Profile
+                </a>
+                 <span class="badge bg-success p-2">Verified Doctor</span>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

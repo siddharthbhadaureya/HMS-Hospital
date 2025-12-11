@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1 class="mb-3">Doctor Dashboard</h1>
+
+  <div class="row mb-4">
+      <div class="col-md-6">
+          <h3 class="mb-3">Welcome, Dr. {{ current_user.name }}</h3>
+      </div>
+
+      <div class="col-md-6">
+          <div class="card shadow">
+              <div class="card-header bg-secondary text-white">
+                  <h5 class="mb-0">Manage Availability</h5>
+              </div>
+              <div class="card-body">
+                  <form method="POST" action="{{ url_for('update_doctor_availability') }}">
+                      {{ availability_form.hidden_tag() }}
+
+                      <p class="small text-muted">Set specific shift times for the selected day.</p>
+
+                      <div class="mb-3">
+                          {{ availability_form.available_date.label(class="form-label") }}
+                          {{ availability_form.available_date(class="form-control", type="date") }}
+                      </div>
+
+                      <div class="row">
+                          <div class="col-6">
+                              {{ availability_form.shift_start.label(class="form-label") }}
+                              {{ availability_form.shift_start(class="form-select") }}
+                          </div>
+                          <div class="col-6">
+                              {{ availability_form.shift_end.label(class="form-label") }}
+                              {{ availability_form.shift_end(class="form-select") }}
+                          </div>
+                      </div>
+
+                      <div class="d-grid mt-3">
+                          {{ availability_form.submit(class="btn btn-primary") }}
+                      </div>
+                  </form>
+                      <hr>
+
+                      <div class="card shadow mb-4">
+                          <div class="card-header bg-info text-white">
+                              <h5 class="mb-0">Upcoming 7-Day Schedule</h5>
+                          </div>
+                          <div class="card-body">
+                              {% for day, free_slots in schedule_summary.items() %}
+                                  <div class="d-flex justify-content-between mb-2">
+                                      <span class="fw-bold">{{ day.strftime('%d/%m/%Y') }} ({{ day.strftime('%a') }})</span>
+                                      <span>
+                                          {% if free_slots %}
+                                              <span class="badge bg-success">{{ free_slots | join(', ') }}</span>
+                                          {% else %}
+                                              <span class="badge bg-danger">Fully Booked / Closed</span>
+                                          {% endif %}
+                                      </span>
+                                  </div>
+                              {% endfor %}
+                          </div>
+                      </div>
+            </div>
+          </div>
+      </div>
+  </div>
+
+  <hr>
+
+  <h4>Your Upcoming Appointments</h4>
+  <table class="table table-hover">
+    <thead>
+      <tr>
+        <th>Patient Name</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Action</th>
+        <th>History</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for appt in upcoming_appointments %}
+      <tr>
+        <td>{{ appt.patient.name }}</td>
+        <td>{{ appt.date }}</td>
+        <td>{{ appt.time }}</td>
+        <td><span class="badge bg-primary">{{ appt.status }}</span></td>
+        <td>
+          <a href="{{ url_for('treat_patient', appt_id=appt.id) }}" class="btn btn-success btn-sm me-1">Treat</a>
+          <a href="{{ url_for('cancel_appointment', appt_id=appt.id) }}"
+             class="btn btn-danger btn-sm"
+             onclick="return confirm('Are you sure you want to cancel this appointment?');">
+             Cancel
+          </a>
+        </td>
+
+        <td>
+            <a href="{{ url_for('doctor_view_history', patient_id=appt.patient.id) }}" class="btn btn-info btn-sm text-white">View History</a>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="6" class="text-center">No upcoming appointments.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+{% endblock %}

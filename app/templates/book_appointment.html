@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow">
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Book Appointment with Dr. {{ doctor.name }}</h4>
+      </div>
+      <div class="card-body">
+        <form method="POST" action="">
+          {{ form.hidden_tag() }}
+
+          <div class="mb-3">
+            {{ form.date.label(class="form-label") }}
+            {{ form.date(class="form-control", type="date") }}
+            {% if form.date.errors %}
+                <div class="text-danger">
+                    {% for error in form.date.errors %}
+                        <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+          </div>
+
+          <div class="mb-3">
+            {{ form.time.label(class="form-label") }}
+             {{ form.time(class="form-control", type="time") }}
+             {% if form.time.errors %}
+                <div class="text-danger">
+                    {% for error in form.time.errors %}
+                        <span>{{ error }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+          </div>
+
+          <div class="d-grid">
+            {{ form.submit(class="btn btn-success btn-lg") }}
+            <a href="{{ url_for('find_doctor') }}" class="btn btn-secondary mt-2">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

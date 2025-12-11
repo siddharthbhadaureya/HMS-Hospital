@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Medical History</h2>
+    <a href="{{ url_for('patient_dashboard') }}" class="btn btn-outline-primary">&larr; Back to Dashboard</a>
+  </div>
+
+  {% if history %}
+    <div class="row">
+      {% for appt in history %}
+      <div class="col-12 mb-3">
+        <div class="card border-success shadow-sm">
+          <div class="card-header bg-success text-white d-flex justify-content-between">
+            <span><strong>Date:</strong> {{ appt.date }}</span>
+            <span><strong>Doctor:</strong> Dr. {{ appt.doctor.name }} ({{ appt.doctor.department.name }})</span>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <h5 class="text-success">Diagnosis</h5>
+                <p class="card-text border p-2 rounded bg-light">
+                  {{ appt.treatment.diagnosis }}
+                </p>
+              </div>
+              <div class="col-md-6">
+                <h5 class="text-primary">Prescription</h5>
+                <p class="card-text border p-2 rounded bg-light">
+                  {{ appt.treatment.prescription }}
+                </p>
+              </div>
+            </div>
+            {% if appt.treatment.notes %}
+            <div class="mt-3">
+              <small class="text-muted"><strong>Doctor's Notes:</strong> {{ appt.treatment.notes }}</small>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info text-center">
+      You have no completed medical history yet.
+    </div>
+  {% endif %}
+
+{% endblock %}

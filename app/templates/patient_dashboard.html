@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <hr>
+
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Departments & Specialties</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                {% for dept in departments %} <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ dept.name }}</h5>
+                            <a href="{{ url_for('view_doctors_by_department', dept_id=dept.id) }}" class="btn btn-sm btn-outline-primary">View Doctors</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Patient Dashboard</h1>
+    <a href="{{ url_for('find_doctor') }}" class="btn btn-primary">Book New Appointment</a>
+  </div>
+  <h3 class="mb-3">Welcome, {{ current_user.name }}</h3>
+
+  <h4>Your Upcoming Appointments</h4>
+  <table class="table table-hover">
+    <thead>
+      <tr>
+        <th>Doctor Name</th>
+        <th>Department</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appt in upcoming_appointments %}
+      <tr>
+        <td>{{ appt.doctor.name }}</td>
+        <td>{{ appt.doctor.department.name }}</td>
+        <td>{{ appt.date }}</td>
+        <td>{{ appt.time }}</td>
+        <td><span class="badge bg-primary">{{ appt.status }}</span></td>
+        <td>
+          <a href="{{ url_for('cancel_appointment', appt_id=appt.id) }}"
+             class="btn btn-danger btn-sm"
+             onclick="return confirm('Are you sure you want to cancel this appointment?');">
+            Cancel
+          </a>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="6" class="text-center">No upcoming appointments.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <a href="{{ url_for('patient_history') }}" class="btn btn-secondary mt-3">View Full History</a>
+{% endblock %}
